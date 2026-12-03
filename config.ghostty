@@ -1,0 +1,85 @@
+# ghostty-configs
+#
+# A compact Ghostty configuration for macOS with:
+# - a transparent native title bar
+# - 75% background opacity
+# - inactive-pane dimming through a custom shader
+# - split and tab shortcuts
+# - macOS-style text editing shortcuts
+#
+# Tested with Ghostty 1.4.0 on macOS.
+# Reload with Cmd+Shift+, or restart Ghostty.
+
+# ---------------------------------------------------------------------------
+# Window and appearance
+# ---------------------------------------------------------------------------
+
+font-size = 13
+window-width = 120
+window-height = 30
+
+background-opacity = 0.75
+
+# Title bar in the terminal background color.
+macos-titlebar-style = transparent
+
+# Option types layout characters, for example @ (Option+2) and # (Option+3).
+# Use "left" to keep left Option as Alt. Restart Ghostty to apply.
+macos-option-as-alt = false
+
+# ---------------------------------------------------------------------------
+# Splits
+# ---------------------------------------------------------------------------
+# Defaults: Cmd+D right, Cmd+Shift+D down, Cmd+Shift+Enter zoom,
+# Cmd+Ctrl+arrow resize, Cmd+Ctrl+= equalize. New splits use the current directory.
+
+keybind = super+alt+d=new_split:left
+
+split-divider-color = #ffffff
+
+# The shader dims and desaturates unfocused splits, so the built-in dimming is off.
+# The shader also dims all panes when Ghostty is not the active app.
+unfocused-split-opacity = 1
+custom-shader = shaders/dim-inactive.glsl
+custom-shader-animation = false
+
+# ---------------------------------------------------------------------------
+# Shell integration
+# ---------------------------------------------------------------------------
+
+# ssh-env sets TERM=xterm-256color on remote hosts that do not know xterm-ghostty.
+shell-integration-features = ssh-env
+
+# ---------------------------------------------------------------------------
+# Text editing
+# ---------------------------------------------------------------------------
+# Defaults: Option+arrow word jump, Cmd+arrow line start and end, Cmd+Backspace.
+
+keybind = alt+backspace=text:\x17
+keybind = alt+delete=esc:d
+keybind = super+z=text:\x1f
+keybind = super+shift+z=text:\x18\x1f
+
+# ---------------------------------------------------------------------------
+# Font size (Cmd+= , Cmd+- and Cmd+0 are defaults)
+# ---------------------------------------------------------------------------
+
+keybind = super+plus=increase_font_size:1
+
+# ---------------------------------------------------------------------------
+# Tabs (these replace the default Cmd+Option+arrow split navigation)
+# ---------------------------------------------------------------------------
+
+keybind = super+alt+arrow_left=previous_tab
+keybind = super+alt+arrow_right=next_tab
+keybind = super+shift+arrow_left=move_tab:-1
+keybind = super+shift+arrow_right=move_tab:1
+
+# ---------------------------------------------------------------------------
+# Pane navigation
+# ---------------------------------------------------------------------------
+
+keybind = ctrl+shift+arrow_left=goto_split:left
+keybind = ctrl+shift+arrow_right=goto_split:right
+keybind = ctrl+shift+arrow_up=goto_split:up
+keybind = ctrl+shift+arrow_down=goto_split:down
